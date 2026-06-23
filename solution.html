@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solusi Penanganan - AgriGuard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .solution-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .solution-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .solution-details h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .solution-details p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Sidebar content -->
+        <div class="sidebar-header">
+            <img src="assets/logo/logo.png" alt="AgriGuard Logo" style="filter: none; background: white; border-radius: 4px; padding: 2px;">
+            <span class="sidebar-title">AgriGuard</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="upload.html" class="nav-item">
+                <span class="material-symbols-outlined">add_a_photo</span>
+                <span class="nav-text">Upload Foto</span>
+            </a>
+            <a href="history.html" class="nav-item">
+                <span class="material-symbols-outlined">history</span>
+                <span class="nav-text">Riwayat Serangan</span>
+            </a>
+            <a href="solution.html" class="nav-item active">
+                <span class="material-symbols-outlined">spa</span>
+                <span class="nav-text">Solusi Penanganan</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <span class="material-symbols-outlined">person</span>
+                <span class="nav-text">Profil</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="header-title">
+                    <h2>Solusi Penanganan</h2>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?img=33" alt="Profile Avatar" class="avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-wrapper" style="max-width: 800px; margin: 0 auto;">
+            
+            <div class="card mb-4" style="background-color: var(--primary-light); border: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <h3 id="solutionPestName" style="margin-bottom: 0.25rem;">Kutu Daun (Aphid)</h3>
+                        <p id="solutionPestDetail" style="color: var(--text-muted); font-size: 0.875rem;">Tanaman Cabai • Serangan Sedang</p>
+                    </div>
+                    <img id="solutionImage" src="assets/images/aphid_leaf.png" alt="Daun" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="alami">Penanganan Alami</button>
+                    <button class="tab-btn" data-tab="kimia">Penanganan Kimia</button>
+                    <button class="tab-btn" data-tab="cegah">Pencegahan</button>
+                </div>
+
+                <!-- Tab: Alami -->
+                <div id="alami" class="tab-content active">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Tab: Kimia -->
+                <div id="kimia" class="tab-content">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Tab: Pencegahan -->
+                <div id="cegah" class="tab-content">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <a href="history.html" class="btn btn-outline w-full" style="justify-content: center;">Lihat Riwayat Serangan</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Scripts -->
+<script src="js/app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Tab Switching Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to clicked
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-tab');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // Dynamic Content Logic
+        const scannedImage = sessionStorage.getItem('scannedImage');
+        const pestPredictionStr = sessionStorage.getItem('pestPrediction');
+
+        if (scannedImage && pestPredictionStr) {
+            const prediction = JSON.parse(pestPredictionStr);
+
+            if (prediction.id !== 'unknown') {
+                document.getElementById('solutionImage').src = scannedImage;
+                document.getElementById('solutionPestName').textContent = prediction.name;
+                document.getElementById('solutionPestDetail').textContent = `Status: Serangan ${prediction.attackLevel}`;
+
+                function generateCards(dataArray, icon) {
+                    if (!dataArray || dataArray.length === 0) return '<p style="color: var(--text-muted); font-size: 0.875rem;">Tidak ada rekomendasi khusus.</p>';
+                    return dataArray.map(item => `
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <span class="material-symbols-outlined">${icon}</span>
+                            </div>
+                            <div class="solution-details">
+                                <h4>${item.title}</h4>
+                                <p>${item.desc}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                document.getElementById('alami').innerHTML = generateCards(prediction.solutions.alami, 'sanitizer');
+                document.getElementById('kimia').innerHTML = generateCards(prediction.solutions.kimia, 'science');
+                document.getElementById('cegah').innerHTML = generateCards(prediction.solutions.cegah, 'grass');
+            }
+        }
+    });
+</script>
+</body>
+</html>
